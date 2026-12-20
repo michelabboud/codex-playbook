@@ -1,5 +1,11 @@
 # Plan
 
+## Shared dashboard retirement · authorized 2026-12-20 · done 2026-12-20
+
+The shared dashboard is archived for all projects and sessions. Startup messages,
+automatic opening and task publishing are disabled. Progress stays in the
+conversation and project records. Existing history is preserved.
+
 ## Task — All-project activity and declared plans (authorized 2026-11-03)
 
 **Status:** done 2026-11-03; integrated verification and both independent source reviews accepted. Production local dashboard; one task/checkpoint, no phase release.

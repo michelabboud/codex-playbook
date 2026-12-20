@@ -38,18 +38,11 @@ Client surfaces and account availability differ. A thread marked running does no
 prove useful progress. Tool-call cards such as “Waiting for agents” are generated
 by the client; the rulebook can reduce redundant waits, not control their rendering.
 
-## Shared dashboard
+## Shared dashboard archive
 
-Use the [shared board guide](shared-build-dashboard.md). The default Linux view is
-`~/.local/state/build-task-dashboard/tasks.html`; invoke the packaged helper's
-`open --again` only if the previous window was closed. On WSL, use the helper's
-Windows-aware opener rather than a Linux file URL in a Windows browser.
-
-The board shows task counts, owners, decisions in notes, per-task age and stale
-active tasks independently from session updates. Remaining means all tasks except
-done/cancelled; failed and blocked work remains outstanding. Counts are not a time
-estimate. Refresh and inspection are not evidence-producing progress. Post real
-transitions, actual check results and the next checkpoint, never fake heartbeats.
+The shared dashboard is archived for all projects and sessions. Startup messages,
+automatic opening and task publishing are disabled. Progress stays in the
+conversation and project records. Existing history is preserved.
 
 This is a reported-state board. It neither watches native processes nor sends an
 alarm after Codex stops. For unattended runs, the next useful alternative is a

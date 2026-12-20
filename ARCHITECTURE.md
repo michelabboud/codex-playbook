@@ -68,7 +68,7 @@ to execute an approved action; it cannot add a reason to stop or ask.
 
 Three files are authoritative:
 
-- `config/managed-skills.txt` lists the exact twenty-one active skill packages. One of them, `codex-playbook-dev-mode`, is an owner command whose `agents/openai.yaml` disables implicit invocation; `config/managed-resources.txt` lists that file beside the roster reference and the dashboard helper, template, tests and invocation metadata.
+- `config/managed-skills.txt` lists the exact twenty-one active skill packages. The owner command and both archived dashboard packages disable implicit invocation; `config/managed-resources.txt` lists that file beside the roster reference and the dashboard helper, template, tests and invocation metadata.
   Install, restore, tests, and verification read this file rather than
   duplicating shell lists.
 - `config/managed-resources.txt` lists the repository-relative path of every
@@ -199,6 +199,11 @@ one-to-one; the delivery mechanism is client-native. ADR 0002 supersedes ADR
 
 ## Shared local build dashboard
 
+The shared dashboard is archived for all projects and sessions. Startup messages,
+automatic opening and task publishing are disabled. Progress stays in the
+conversation and project records. Existing history is preserved.
+[ADR0020](docs/adr/0020-dashboard-archive.md) supersedes the automatic workflows below. The retained operations describe isolated fixtures.
+
 The Codex-native `codex-playbook-build-dashboard` package adds no numbered
 rules or authority. Its Python standard-library helper owns a versioned,
 lock-protected registry and generated static HTML under XDG state. A complete
@@ -221,9 +226,7 @@ Rules 2.2 and 3.1 assign scoped task checks and one broad frozen-candidate batch
 
 ## Project dashboard and opener
 
-The opener skill delegates to the publisher's standard-library helper. `locate`
-reports location/availability without creating state; explicit `open` may create
-an empty owned board. Startup discovery is instruction-based, not a daemon/hook.
+The opener and publisher are inactive. The default registry is read-only.
 The compact browser UI retains the v1 board/task schema. Optional typed agent
 context is stored in the latest task history event and rendered only when that
 snapshot matches current task fields. Older publishers can preserve the history

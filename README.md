@@ -25,7 +25,7 @@ Run focused checks per task and broad checks once per coherent batch. Independen
 
 Use bounded attempts and evidence-bearing checkpoints, start with at most two
 implementation workers, and escalate actual difficulty rather than every planning
-step. The dashboard shows independent task ages and remaining-work counts.
+step. Report progress directly in the conversation.
 Record storage destinations and artifact disposition; never silently spill to
 another mount. See [efficient Codex operations](docs/guides/efficient-codex-operations.md)
 for model selection, native agent inspection and abandoned-worktree diagnosis.
@@ -70,25 +70,12 @@ requires; this note does not lower the Standard review floor.
 For plan execution, subagent communication, and Herdr when it hosts the
 session, see the [capability guide](docs/guides/advanced-task-execution-and-communication.md).
 
-## Keep build work visible
+## Shared dashboard archive
 
-Use `$codex-playbook-open-dashboard` to open the shared board. Fresh sessions
-announce its actual link and this command once, without automatically opening a
-browser. The default Now view brings active work across projects together, with
-small recorded-activity charts and explicitly declared current plans. Project
-tabs, task details and an agent inspector keep the page compact. Choose light, dark or system theme. Reported agent links
-open where supported; otherwise copy a verified thread's resume command.
-
-
-The shared local browser task board shows build work from multiple Codex
-sessions and projects. Sessions post their own task statuses, evidence links,
-acceptance gates and update times. The browser refreshes the saved view every
-ten seconds; stale snapshots remain visible and failures stay in history.
-
-The `codex-playbook-build-dashboard` skill ships with a standard-library
-Python helper and static HTML template. It needs Python 3.9+ to run, no server
-or port, and supports WSL, Linux, macOS and Windows browser opening. See
-[the shared dashboard guide](docs/guides/shared-build-dashboard.md).
+The shared dashboard is archived for all projects and sessions. Startup messages,
+automatic opening and task publishing are disabled. Progress stays in the
+conversation and project records. Existing history is preserved.
+See the [archive guide](docs/guides/shared-build-dashboard.md).
 
 ## Why it is modular
 
@@ -216,7 +203,7 @@ docs/plans/               approved designs and implementation plans
 
 ## Version
 
-Current: **v0.1.24**. `VERSION` is the source of truth; release detail lives in
+Current: **v0.1.25**. `VERSION` is the source of truth; release detail lives in
 [`CHANGELOG.md`](CHANGELOG.md).
 
 ## License

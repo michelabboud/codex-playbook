@@ -540,6 +540,9 @@ def load_initial_tasks(path) -> dict[str, Any]:
 
 def run(args):
     root = state_root(args.state_dir)
+    # Protect the shared board even when an old opener passes its absolute path.
+    if args.command != "read" and root.resolve() == state_root(None).resolve():
+        raise DashboardError("Shared dashboard archived. Only read is available.")
     if args.command == "locate":
         return locate(root)
     identity = None

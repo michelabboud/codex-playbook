@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.25 — 2026-12-20
+
+The shared dashboard is archived for all projects and sessions. Startup messages,
+automatic opening and task publishing are disabled. Progress stays in the
+conversation and project records. Existing history is preserved.
+
 ## 0.1.24 — 2026-11-03
 
 Add a default all-project Now view, compact recorded-activity/status charts and a polished, responsive operations layout. Current plans are explicitly declared by each coordinator, with phase, steps, next action, source and declaration age. Concurrent declarations remain attributable; missing plans are not inferred.

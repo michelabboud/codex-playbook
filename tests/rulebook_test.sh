@@ -1105,6 +1105,13 @@ need_once .agents/skills/codex-playbook-reviews/SKILL.md 'It also reads the secu
 need_once .agents/skills/codex-playbook-reviews/SKILL.md '**More lines, not bigger batches, is how development keeps moving.**' "3.5 more lines keep development moving"
 need_once .agents/skills/codex-playbook-collaboration/SKILL.md 'The plan opens with the project'"'"'s dev mode and a threat sketch' "7.1 a plan opens with the dev mode and a threat sketch"
 need_once .agents/skills/codex-playbook-collaboration/SKILL.md '**A security defect is triaged by its attack story instead (rule 14.4):**' "7.4 security defects are triaged by attack story"
+for archived in open-dashboard build-dashboard; do
+  package=".agents/skills/codex-playbook-$archived"
+  need_once "$package/agents/openai.yaml" 'allow_implicit_invocation: false' "$archived disables implicit invocation"
+  need_once "$package/SKILL.md" 'Disabled across all projects and sessions.' "$archived is archived"
+done
+need_once AGENTS.md 'Never locate, announce or open the shared dashboard.' 'startup ignores archived board'
+need_once AGENTS.md 'Never initialize, render or publish shared task records.' 'builds ignore archived board'
 need_once .agents/skills/codex-playbook-dev-mode/agents/openai.yaml 'allow_implicit_invocation: false' "the dev-mode command disables implicit invocation"
 need_once .agents/skills/codex-playbook-dev-mode/SKILL.md 'If you are reading this without my having named it, stop here.' "the dev-mode command stops when not named by the owner"
 need_once .agents/skills/codex-playbook-dev-mode/SKILL.md '**Lowering below the data minimum is refused**' "the dev-mode command refuses to go below the data minimum"

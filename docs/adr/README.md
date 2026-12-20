@@ -26,3 +26,5 @@
 - [0018 — Project dashboard and explicit agent context](0018-project-dashboard-and-agent-context.md): compact project navigation, backward-compatible agent details and a packaged opener.
 
 - [0019 — All-project activity and declared plans](0019-all-project-activity-and-declared-plans.md): modern Now view, honest small charts and explicit session-owned project plan declarations.
+
+- [0020 · Archive the shared board](0020-dashboard-archive.md)

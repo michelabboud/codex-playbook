@@ -40,6 +40,24 @@ class DashboardBehavior(unittest.TestCase):
         self.project.mkdir()
         self.identity = ["--project", str(self.project), "--run", "build-1", "--session", "codex-a"]
 
+    def test_archived_shared_board(self):
+        root = self.base / "build-task-dashboard"
+        with mock.patch.dict(os.environ, {"XDG_STATE_HOME": str(self.base)}):
+            for override in (None, str(root)):
+                for command in ("init", "update", "open", "render", "locate"):
+                    with self.subTest(command=command, override=override):
+                        args = mock.Mock(command=command, state_dir=override)
+                        with self.assertRaisesRegex(dashboard.DashboardError, "archived"):
+                            dashboard.run(args)
+            self.assertFalse(root.exists())
+            self.state = root
+            with mock.patch.dict(os.environ, {"XDG_STATE_HOME": str(self.base / "other")}):
+                self.init()
+            before = self.board()
+            self.assertTrue(self.cli("read")["sessions"])
+            self.cli("update", *self.identity, "--note", "stale session", expected=2)
+            self.assertEqual(before, self.board())
+
     def cli(self, *args, expected=0) -> Any:
         result = subprocess.run([sys.executable, "-B", str(HELPER), "--state-dir", str(self.state), *args], capture_output=True, text=True, timeout=30)
         self.assertEqual(result.returncode, expected, result.stderr)

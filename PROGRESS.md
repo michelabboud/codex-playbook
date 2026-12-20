@@ -1,5 +1,11 @@
 # Progress
 
+## 0.1.25 · 2026-12-20
+
+The shared dashboard is archived for all projects and sessions. Startup messages,
+automatic opening and task publishing are disabled. Progress stays in the
+conversation and project records. Existing history is preserved.
+
 **0.1.24, 2026-11-03 — all-project Now view and declared plans.**
 Complete: 246 rulebook, 217 local-layer and 813 installer checks, 43 dashboard tests and 10 UI tests passed on 078b93a. Desktop/mobile browser checks and both independent source reviews accepted. Explicit current-plan publishing preserves v1 history compatibility. Installed policy remains separate.
 
@@ -92,7 +98,7 @@ local-layer, and 673 installer lifecycle checks with direct exit 0. See
 installation and native macOS acceptance remain unverified and were outside
 this two-playbook publication scope. Older gate notes below are historical.
 
-**Current version:** 0.1.24
+**Current version:** 0.1.25
 
 ## Historical 0.1.6 publication and repair notes
 

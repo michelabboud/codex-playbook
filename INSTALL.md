@@ -356,7 +356,7 @@ managed destination, mark it complete, stage, swap, compare live state, and
 roll back on failure. Never translate the procedure into unconditional
 `Copy-Item -Force` operations.
 
-The managed shared-dashboard skill includes its Python helper, static HTML
+The archived shared-dashboard skill includes its Python helper, static HTML
 and behavioral tests. Running the helper requires Python 3.9+; installation
 itself remains a shell transaction. Dashboard state is created only when the
 skill is used, outside the managed package, and survives package updates.
